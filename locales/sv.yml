@@ -5,3 +5,25 @@
 # https://translate.discourse.org/
 
 sv:
+  no_topics: inga ämnen
+  confirm_change_tags: 'Ta bort #%{remove} och lägg till #%{add} på ”%{title}”?'
+  confirm_close: Stäng ämnet ”%{title}”?
+  confirm_open: Öppna ämnet ”%{title}” igen?
+  confirm_change_category: Flytta ämnet ”%{title}”?
+  menu_label: "Tavla"
+  copy_link: "Kopiera länk till urklipp"
+  configure: "Konfigurera kanban-tavlan"
+  fullscreen: "Växla helskärmsläge"
+  no_lists: "Inga listor har konfigurerats för kanban-tavlan..."
+  controls: "Kontroller för kanban-tavlan"
+  last_post_by: "Senaste inlägget av"
+  modal:
+    title: "Konfigurera kanban-tavlan"
+    tags_placeholder: Taggar att visa...
+    categories_placeholder: Kategorier att visa...
+    usernames_placeholder: Användare att visa...
+    apply: Tillämpa
+    mode: Kanban-läge
+    lists: Kolumner
+  theme_metadata:
+    description: Den här temakomponenten låter dig visa och ordna ämnen på en kanban-tavla. En ny flik, ”Tavla”, läggs till i ämneslistans meny.
