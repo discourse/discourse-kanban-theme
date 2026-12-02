@@ -20,20 +20,22 @@ export default {
       api.renderInOutlet("extra-nav-item", DiscourseKanbanNav);
       api.renderInOutlet("before-create-topic-button", DiscourseKanbanControls);
 
-      const themeId = themePrefix("foo").match(
-        /theme_translations\.(\d+)\.foo/
-      )[1];
-      const themeURL = getURL(`/admin/customize/themes/${themeId}`);
-      const metaTopicUrl = "https://meta.discourse.org/t/418602";
-      api.addGlobalNotice(
-        `<b>Admin notice:</b> you're using the <em>discourse-kanban</em> theme component. Kanban functionality is now in the Discourse core Boards plugin. See <a href="${metaTopicUrl}">this Meta topic for a migration guide</a>. You should <a href="${themeURL}">remove this theme component</a>.`,
-        "discourse-kanban-theme",
-        {
-          dismissable: true,
-          level: "warn",
-          dismissDuration: moment.duration("1", "hour"),
-        }
-      );
+      if (api.getCurrentUser()?.admin) {
+        const themeId = themePrefix("foo").match(
+          /theme_translations\.(\d+)\.foo/
+        )[1];
+        const themeURL = getURL(`/admin/customize/themes/${themeId}`);
+        const metaTopicUrl = "https://meta.discourse.org/t/418602";
+        api.addGlobalNotice(
+          `<b>Admin notice:</b> you're using the <em>discourse-kanban</em> theme component. Kanban functionality is now in the Discourse core Boards plugin. See <a href="${metaTopicUrl}">this Meta topic for a migration guide</a>. You should <a href="${themeURL}">remove this theme component</a>.`,
+          "discourse-kanban-theme",
+          {
+            dismissable: true,
+            level: "warn",
+            dismissDuration: moment.duration("1", "hour"),
+          }
+        );
+      }
 
       api.addDiscoveryQueryParam("board", {
         replace: true,
