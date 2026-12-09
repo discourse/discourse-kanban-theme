@@ -9,6 +9,9 @@ import icon from "discourse/helpers/d-icon";
 import { popupAjaxError } from "discourse/lib/ajax-error";
 import Topic from "discourse/models/topic";
 import { i18n } from "discourse-i18n";
+import AssignModal from "discourse/plugins/discourse-assign/discourse/components/modal/assign-user" with {
+  discourseImport: "optional",
+};
 import getTagName from "../../lib/get-tag-name";
 import DiscourseKanbanCard from "./card";
 
@@ -192,8 +195,6 @@ export default class KanbanList extends Component {
         newUsername = undefined;
       }
       doUpdate = async () => {
-        const AssignModal =
-          require("discourse/plugins/discourse-assign/discourse/components/modal/assign-user").default;
         this.modal.show(AssignModal, {
           model: {
             target: topic,
